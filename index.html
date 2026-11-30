@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-0km9H0dBvmtOD75iXBREuG2DBESwyDC52lSh3hIQwKo=';style-src 'unsafe-inline';img-src 'self' data:;manifest-src 'self';worker-src 'self';connect-src 'none';base-uri 'none';form-action 'none';object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-2R327WC1GxADx9BPwmFTs0LcyPVTHh/J5NORTwvfpJs=';style-src 'unsafe-inline';img-src 'self' data:;manifest-src 'self';worker-src 'self';connect-src 'none';base-uri 'none';form-action 'none';object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>مشروع | إدارة المصاريف</title>
+<title>مصروفى | إدارة المصاريف</title>
 <meta name="theme-color" content="#0b1220">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -46,6 +46,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .rw>div{min-width:0;overflow-wrap:anywhere}.rw>div+div{flex-shrink:0}.rw>span>.am{white-space:nowrap}.g>.c{min-width:0}.g h2{font-size:clamp(18px,5.5vw,22px);overflow-wrap:anywhere}
 .ov{overflow:auto}.md{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}.md .ac{position:sticky;bottom:-22px;background:var(--bg);padding:6px 0}
 .hd .bi:not(:focus){filter:blur(7px)}
+.brand{display:flex;align-items:center;gap:8px}
 #up{display:flex;gap:10px;align-items:center}
 </style>
 </head>
@@ -53,7 +54,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <div class="o" style="top:-12vmax;right:-12vmax;background:var(--ac)"></div><div class="o" style="bottom:-14vmax;left:-14vmax;background:#6366f1;animation-delay:-8s"></div>
 <p id="ld">⏳ جارٍ التحميل… إن بقيت هذه الرسالة فالسكربت محجوب (راجع تعليق الـ CSP أعلى الملف).</p>
 <div id="app" hidden>
-<header><b>💰 مشروع</b><span><button class="ic" data-a="eye" title="إخفاء الأرصدة">👁️</button></span></header>
+<header><b class="brand"><img src="icon-192.png" alt="" width="28" height="28">مصروفى</b><span><button class="ic" data-a="eye" title="إخفاء الأرصدة">👁️</button></span></header>
 <main></main>
 <nav><button data-a="nav" data-p="d">📊<small>الرئيسية</small></button><button data-a="nav" data-p="t">🧾<small>العمليات</small></button><button data-a="nav" data-p="i">📅<small>الأقساط</small></button><button data-a="nav" data-p="s">⚙️<small>الإعدادات</small></button></nav>
 </div>
@@ -140,8 +141,8 @@ delR:b=>cf('إيقاف هذه العملية المتكررة؟ (العمليا�
 ac:b=>{if(/^#[0-9a-f]{6}$/i.test(b.dataset.i)){S.set.ac=b.dataset.i;theme();save()}},
 eye:()=>{S.set.hd^=1;theme();save()},pr:()=>print(),rs:()=>$('#fi').click(),reload:()=>Q.then(()=>location.reload()),
 inst:async()=>{const p=IP;if(!p)return;IP=null;p.prompt();await p.userChoice;go()},
-bk:()=>{S.set.bk=new Date().toISOString();dl('mashroa-backup-'+today()+'.json',JSON.stringify({app:'mashroa',v:2,data:S}),'application/json');save();go()},
-csv:()=>dl('mashroa.csv','\ufeff'+[['التاريخ','النوع','التصنيف','المبلغ','ملاحظة'],...[...S.tx].sort((p,q)=>p.d.localeCompare(q.d)).map(x=>[x.d,x.t==='i'?'دخل':'مصروف',x.c,x.a,x.n])].map(l=>l.map(cs).join(',')).join('\r\n'),'text/csv'),
+bk:()=>{S.set.bk=new Date().toISOString();dl('masroufi-backup-'+today()+'.json',JSON.stringify({app:'mashroa',v:2,data:S}),'application/json');save();go()},
+csv:()=>dl('masroufi.csv','\ufeff'+[['التاريخ','النوع','التصنيف','المبلغ','ملاحظة'],...[...S.tx].sort((p,q)=>p.d.localeCompare(q.d)).map(x=>[x.d,x.t==='i'?'دخل':'مصروف',x.c,x.a,x.n])].map(l=>l.map(cs).join(',')).join('\r\n'),'text/csv'),
 rst:()=>cf('سيتم حذف كل البيانات نهائيًا. هل أنت متأكد؟',async()=>{await Q;await kv('clr');location.reload()})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');b&&S&&A[b.dataset.a]&&A[b.dataset.a](b)});
 $('main').addEventListener('change',e=>{const t=e.target,k=t.dataset.s;if(t.dataset.cb!=null){S.cats[+t.dataset.cb].b=nm(t.value);save()}else if(k){S.set[k]=t.type==='checkbox'?+t.checked:sx(t.value,8)||'ج.م';theme();save()}});

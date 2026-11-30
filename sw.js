@@ -1,6 +1,6 @@
 'use strict';
 /* حفظ ملفات التطبيق ليعمل دون إنترنت. يعرض النسخة المحفوظة فورًا، ويجلب الأحدث في الخلفية إن وُجد اتصال. */
-const C='mashroa-v1',url=f=>new URL(f,self.location).href,HOME=url('./'),INDEX=url('index.html'),
+const C='mashroa-v2',url=f=>new URL(f,self.location).href,HOME=url('./'),INDEX=url('index.html'),
 FILES=[HOME,...['manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png'].map(url)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 /* لا نحذف إلا مخازن هذا التطبيق: النطاق github.io قد تشاركه صفحات أخرى */
